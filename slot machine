@@ -1,0 +1,37 @@
+import random
+
+def Spin():
+    symbols = ["😎", "😊", "🤑", "😍"]
+    return [random.choice(symbols) for _ in range(3)]
+
+balance = 100
+
+print("Welcome To Slot Spin Game")
+print("Each spin = 10 coins\n")
+
+while balance >= 10:
+    print(f"Your Current Balance : {balance}")
+    play = input("Want to play? (press Enter = Yes, n = No): ").strip().lower()
+
+    if play == "n":
+        break
+    
+    balance -= 10
+    print("Spining , Wait a second...")
+
+    result = Spin()                     # ← list of 3 emojis
+    print("  " + " | ".join(result))    # just for display
+
+    # Now we compare the actual list items
+    if result[0] == result[1] == result[2]:
+        print("🎉 JACKPOT! You win 100 coins! 🎉")
+        balance += 100
+    elif result[0] == result[1] or result[1] == result[2] or result[0] == result[2]:
+        print("Nice! Two matches → +30 coins")
+        balance += 30
+    else:
+        print("Sorry... better luck next time!")
+
+    print("-" * 30)
+
+print(f"\nGame over! You leave with {balance} coins.")
